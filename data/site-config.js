@@ -1,2 +1,2 @@
-// Public presentation settings only. No film database is connected in this stage.
-window.XMAS_PUBLIC_CONFIG = Object.freeze({catalogUpdatedAt: null, rightsContact: ''});
+// Public presentation settings. No credentials.
+window.XMAS_PUBLIC_CONFIG=Object.freeze({catalogUpdatedAt:null,rightsContact:'',siteBuildDate:'2026-12-06'});
