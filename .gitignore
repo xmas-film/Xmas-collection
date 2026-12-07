@@ -6,3 +6,6 @@
 !.env.example
 *.pem
 *.key
+
+# GitHub Pages build output
+/_site/

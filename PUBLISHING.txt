@@ -1,0 +1,44 @@
+Публікація https://xmas-film.github.io/
+
+Репозиторій має належати користувачу/організації xmas-film і називатися xmas-film.github.io.
+Саме перейменування репозиторію іншого власника не створює цю адресу.
+Git remote origin: https://github.com/xmas-film/xmas-film.github.io.git
+
+GitHub → Settings → Pages → Build and deployment → Source: GitHub Actions.
+Custom domain залишити порожнім. Enforce HTTPS увімкнути, якщо перемикач доступний.
+Workflow .github/workflows/pages.yml публікує кожен push у main; також доступний Actions → Publish GitHub Pages → Run workflow.
+У Settings → Actions → General мають бути дозволені використані GitHub Actions.
+Environment github-pages має дозволяти публікацію з main, якщо налаштовані обмеження гілок.
+Після Commit і Push перевірити успішний запуск workflow та адресу у deployment.
+
+Оригінал: SI_GitHub_Xmas_collection_page.html. Редагувати саме його.
+scripts/build-pages.mjs створює _site/index.html як точну побайтову копію оригіналу під час кожної публікації.
+Оригінал також потрапляє на сайт. Перенаправлень та iframe у механізмі публікації немає.
+Ресурси assets/, data/, HTML, CSS, JS та XLSX зберігають структуру шляхів.
+Локальна перевірка: node scripts/build-pages.mjs. _site/ не комітиться.
+Не вмикати одночасно стару публікацію з гілки або інший workflow Pages.
+
+Перевірка 2026-12-07:
+45 унікальних локальних посилань на ресурси, постери, базу та файли маніфесту існують; перевірено регістр імен.
+793 записи у data/catalog.json і data/catalog-data.js збігаються.
+Старих посилань Xmas-collection та префікса /SI_GitHub_Xmas_collection_page/ у вебресурсах немає.
+Корінь сайту і оригінальна адреса HTML показують однакові 100 карток першої сторінки при ширині 1440 і 390 px, без помилок JS або локальних HTTP 404. Зовнішні сервіси в цьому локальному тесті блокувалися.
+Дизайн, HTML оригіналу, CSS, JS, дані й зображення цією зміною не редагуються.
+
+Онлайн-перевірка до публікації:
+https://xmas-film.github.io/ повертає HTTP 404.
+Публічний GitHub API для xmas-film/xmas-film.github.io повертає 404: репозиторій може бути приватним або недоступним без авторизації. Перевірити назву й власника у своєму GitHub.
+Supabase /auth/v1/settings повертає 200; signup не заборонений. Стан anonymous sign-ins не підтверджено цією відповіддю.
+Supabase приймає Origin https://xmas-film.github.io (CORS).
+vote_summary повертає HTTP 404 / PGRST202: RPC відсутня в API schema cache. Перевірити виконання SQL налаштування проєкту.
+Turnstile API та бібліотека Supabase CDN повертають 200.
+
+Для голосування потрібне окреме завершення налаштування:
+1. Supabase → SQL Editor: виконати актуальний SI_My_Xmas_film_Guide/supabase/01-setup-voting.sql, потім 02-check-voting.sql. Повна інструкція у тій самій папці «Ваші кроки.txt».
+2. Authentication → Sign In / Providers: увімкнути anonymous sign-ins.
+3. Cloudflare → Turnstile: дозволити hostname xmas-film.github.io (без https:// і без шляху).
+4. Публічний Site key записати у turnstileSiteKey файла data/voting-config.js (зараз порожній).
+5. Secret key внести тільки в Supabase → Authentication → Bot and Abuse Protection → CAPTCHA → Turnstile.
+6. Supabase → Authentication → URL Configuration: Site URL https://xmas-film.github.io/; якщо використовуються redirect URL, замінити старі адреси відповідними новими. Поточний анонімний потік сайту не використовує redirect.
+7. Після публікації перевірити додавання й скасування голосу та лайка автору й збереження стану після оновлення сторінки.
+Приватні ключі в репозиторій не додавати. Поточні SQL, ключі та налаштування сервісів цією зміною не змінюються.
